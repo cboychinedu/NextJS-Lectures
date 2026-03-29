@@ -1,65 +1,83 @@
-import Image from "next/image";
+// Using client side rendering 
+"use client"; 
 
-export default function Home() {
+// Importing the necessary modules 
+import React, { Fragment} from 'react'
+import Navbar from '@/components/Navbar/Navbar'
+import Footer from '@/components/Footer/Footer'
+// import Image from 'next/image'
+import { Fade, Zoom, Slide, Flip  } from 'react-awesome-reveal';
+
+// Creaing the home component 
+const Home = () => {
+  // Creating a function for showing the alert box on image click 
+  const handleImageClick = () => {
+    // Displaying the alert box 
+    alert("Image Clicked!"); 
+  }
+
+  // Rendering the home component 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <Fragment> 
+      {/* Adding the component */}
+      <Navbar /> 
+
+      {/* Adding the image */}
+      {/* <Image src={welcomeLogo} onClick={handleImageClick} alt='Welcome Logo' aria-label='Welcome logo'/>  */}
+
+      {/* Adding the animation section */}
+      <section>
+        {/* Fade animation */}
+        <div> 
+          <Fade cascade duration={4000}> 
+            <div className="ml-[40px] bg-blue-500 text-white p-30 h-50 m-auto w-[40%] ml-[30px]"> 
+              <p> This content will fade in when scrolled into view </p>
+            </div>
+          </Fade>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Slide animations */}
+        <div className="mt-[70px]"> 
+          <Slide direction='left' cascade triggerOnce className="mt-[10px]">
+            <div className="bg-amber-950 text-white p-4 h-20 w-[40%] ml-[20px]"> Performance </div>
+            <div className="bg-amber-600 text-white p-4 h-20 w-[40%] ml-[20px]"> Simplicity </div>
+            <div className="bg-blue-600 text-white p-4 h-20 w-[40%] ml-[20px]"> Customization </div>
+          </Slide>
         </div>
-      </main>
-    </div>
-  );
+
+        {/* 
+          // N/B: Choose animation direction for sliding... 
+          <Slide direction="left" />  // Slide from left
+          <Slide direction="right" /> // Slide from right
+          <Slide direction="up" />    // Slide from bottom
+          <Slide direction="down" />  // Slide from top
+        */}
+
+        {/* Flip animations */}
+        <div className="mt-[60px]"> 
+          <Flip cascade> 
+            <div className="bg-cyan-950 p-4 h-30 w-[300px] ml-[30px] text-white text-[bolder]"> Flip Animation </div>
+          </Flip>
+        </div>
+
+
+        {/* Zoom animations */}
+        <div className="mt-[30px]"> 
+          <Zoom cascade direction='left' delay={50}>
+            <div className="bg-red-900 p-4 h-30 w-[300px] ml-[30px] text-white text-[bolder]"> Zoom Animation  </div>
+          </Zoom>
+        </div>
+      </section>
+
+
+      <h2 className=""> Hello User </h2>
+      <p> Where are though ? </p>
+
+      {/* Adding the footer  */}
+      <Footer /> 
+    </Fragment>
+  )
 }
+
+// Exporting the home component 
+export default Home
